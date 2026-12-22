@@ -5,25 +5,25 @@ export default function ExperienceCard({ experience }: { experience: Experience 
   const { role, company, period, location, description, achievements, tech, link } = experience
 
   return (
-    <article className="border rounded-lg border-black shadow-sm hover:shadow-md transition-shadow bg-black backdrop-blur overflow-hidden">
-      <div className="p-4 md:p-5 grid grid-cols-1 md:grid-cols-[1fr,auto] gap-3 md:gap-4 items-start">
+    <article className="border rounded-lg border-black shadow-sm bg-black overflow-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl motion-reduce:transform-none">
+      <div className="p-4 md:p-5 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3 md:gap-4 items-start">
         {/* Colonne gauche : infos principales */}
         <div className="min-w-0">
           <h3 className="text-base md:text-lg font-semibold text-white">
             {role} <span className="text-gray-400">· {company}</span>
           </h3>
-          <p className="text-xs md:text-sm text-gray-200 mt-1">
+          <p className="text-sm text-gray-200 mt-1">
             {period}{location ? ` · ${location}` : ''}
           </p>
 
           {description && (
-            <p className="mt-2 md:mt-3 text-xs md:text-sm text-gray-200">
+            <p className="mt-2 md:mt-3 text-sm text-gray-200">
               {description}
             </p>
           )}
 
           {achievements?.length ? (
-            <ul className="mt-2 md:mt-3 space-y-0.5 md:space-y-1 text-xs md:text-sm text-gray-200 list-disc list-inside">
+            <ul className="mt-2 md:mt-3 space-y-1 text-sm text-gray-200 list-disc list-outside pl-4">
               {achievements.map((a, i) => (<li key={i}>{a}</li>))}
             </ul>
           ) : null}
@@ -31,7 +31,7 @@ export default function ExperienceCard({ experience }: { experience: Experience 
           {link ? (
             <Link
               href={link}
-              className="mt-3 md:mt-4 text-white inline-block text-xs md:text-sm underline underline-offset-4"
+              className="mt-3 md:mt-4 text-white inline-block text-sm underline underline-offset-4"
             >
               Voir plus
             </Link>
@@ -41,10 +41,10 @@ export default function ExperienceCard({ experience }: { experience: Experience 
         {/* Colonne droite : techs */}
         {tech?.length ? (
           <aside className="mt-3 md:mt-0 md:pl-6 md:border-l md:border-white/10 md:w-fit">
-            <ul className="flex flex-wrap md:flex-col gap-1.5 md:gap-2">
+            <ul className="flex flex-wrap md:flex-col gap-2">
               {tech.map((t) => (
                 <li key={t}>
-                  <span className="text-[10px] md:text-xs text-white px-1.5 md:px-2 py-0.5 rounded-full border border-white">
+                  <span className="block w-fit text-xs text-white px-2 py-0.5 rounded-full border border-white">
                     {t}
                   </span>
                 </li>

@@ -16,10 +16,12 @@ export default function UploadAndDetect() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
+    // Nouvelle photo : on efface les cadres et le message de la précédente
+    setBoxes(null)
+    setOrigSize(null)
+    setError(null)
     if (!file) {
       setImgUrl(null)
-      setBoxes(null)
-      setOrigSize(null)
       return
     }
     const url = URL.createObjectURL(file)
@@ -52,7 +54,10 @@ export default function UploadAndDetect() {
     const img = imgRef.current
     const canvas = canvasRef.current
     if (!img || !canvas) return
-    if (!boxes || !origSize || boxes.length === 0) return
+    if (!boxes || !origSize || boxes.length === 0) {
+      canvas.width = 0
+      return
+    }
     const rect = img.getBoundingClientRect()
     const displayW = rect.width
     const displayH = rect.height
@@ -111,7 +116,7 @@ export default function UploadAndDetect() {
 
   return (
     <section className="mt-10">
-      <h3 className="text-sm uppercase tracking-wide text-neutral-500 mb-3">Détection d'objets (YOLOv11)</h3>
+      <h2 className="text-sm uppercase tracking-wide text-neutral-500 mb-3">Détection d'objets (YOLOv11)</h2>
       <div className="flex flex-col gap-3">
         <input
           type="file"
@@ -123,20 +128,24 @@ export default function UploadAndDetect() {
           <button
             onClick={onSubmit}
             disabled={!file || loading}
-            className="border px-3 py-1 disabled:opacity-50"
+            className="border border-black px-4 py-2 text-sm transition-colors enabled:hover:bg-black enabled:hover:text-white disabled:opacity-50"
           >
             {loading ? 'Analyse…' : 'Analyser la photo'}
           </button>
-          {error && <p className="text-red-500 text-sm">{error}</p>}
+          {error && <p role="alert" className="self-center text-red-700 text-sm">{error}</p>}
         </div>
         {imgUrl && (
-          <div className="relative w-full max-w-2xl border border-neutral-200 dark:border-neutral-800">
-            <img ref={imgRef} src={imgUrl} alt="entrée" className="w-full h-auto block" />
+          <div className="relative w-full max-w-2xl border border-neutral-200">
+            <img ref={imgRef} src={imgUrl} alt="Photo à analyser" className="w-full h-auto block" />
             <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" />
           </div>
         )}
-        {boxes && boxes.length > 0 && !error && (
-          <p className="text-xs text-neutral-500">{boxes.length} objet(s) détecté(s).</p>
+        {boxes && !error && (
+          <p role="status" className="text-sm text-neutral-600">
+            {boxes.length === 0
+              ? 'Aucun objet reconnu sur cette photo.'
+              : `${boxes.length} objet${boxes.length > 1 ? 's' : ''} détecté${boxes.length > 1 ? 's' : ''}.`}
+          </p>
         )}
       </div>
     </section>

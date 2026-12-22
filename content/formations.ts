@@ -15,7 +15,7 @@ const formations: Formation[] = [
   {
     slug: 'cpge',
     school: 'Lycée Jean-Baptiste SAY',
-    degree: "Classe Préparatoire aux Grandes Ecoles - Physique Science de l'ingénieur (PSI*)",
+    degree: "Classe Préparatoire aux Grandes Écoles - Physique et Sciences de l'Ingénieur (PSI*)",
     period: '2020-2022',
     location: 'Paris, FR',
     details: [
@@ -44,7 +44,7 @@ const formations: Formation[] = [
       'Outils d’ingénieur : Git, Linux, gestion de projet',
     ],
     tech: [
-      'Python', 'Java', 'Git', 'Linux', 'C','MatLab', 'SQL'
+      'Python', 'Java', 'Git', 'Linux', 'C','Matlab', 'SQL'
     ],
     link: "https://imt-nord-europe.fr/",
     gradient: "from-yellow-200 to-green-200",
@@ -55,7 +55,7 @@ const formations: Formation[] = [
     degree: 'Master Data Science',
     period: '2024',
     location: 'Glasgow, UK',
-    description: "Etudes en anglais sur : Data Mining, Machine Learning, Deep Learning, IA générative et Business Intelligence",
+    description: "Études en anglais sur : Data Mining, Machine Learning, Deep Learning, IA générative et Business Intelligence",
     details: [
       'Deep Learning (PyTorch/TensorFlow) : CNN, RNN/Transformers',
       'NLP : embeddings, fine-tuning (BERT/DistilBERT), évaluation (F1, ROC-AUC)',
@@ -63,9 +63,8 @@ const formations: Formation[] = [
       'Feature engineering, sélection de variables, Data Mining avancé',
       'Projet de fin d’études en NLP',
     ],
-    tech: [                     
-      'PyTorch', 'TensorFlow', 'Scikit-learn',
-      'Tensorflow', 'Pytorch', 'Git'
+    tech: [
+      'PyTorch', 'TensorFlow', 'Scikit-learn', 'Git'
     ],
     link: 'https://www.uws.ac.uk/',
     gradient: "from-green-200 to-blue-200",

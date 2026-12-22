@@ -1,18 +1,22 @@
 import './globals.css'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Footer } from '@/components/HBF/Footer'
 import BottomNav from '@/components/HBF/BottomNav'
-import HeaderSwitch from '@/components/HBF/HeaderSwitch'
+import Header from '@/components/HBF/Header'
+import { introScript } from '@/lib/intro'
+
+const description =
+  'Portfolio de Guillaume EGU, consultant Data & IA : expériences, projets de data science et formations.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://eguguillaume.com'),
+  metadataBase: new URL('https://www.eguguillaume.com'),
   title: {
     default : 'Guillaume EGU',
     template : '%s | Guillaume EGU',
   },
-  description: 'Portfolio de Guillaume EGU – Jeune diplomé en recherche d\'emploi dans le monde de la data science',
+  description,
   applicationName: 'Guillaume EGU',
-  authors: [{ name: 'Guillaume EGU', url: 'https://eguguillaume.com' }],
+  authors: [{ name: 'Guillaume EGU', url: 'https://www.eguguillaume.com' }],
   generator: 'Next.js',
   keywords: [
     'Guillaume EGU', 
@@ -26,24 +30,20 @@ export const metadata: Metadata = {
   ],
   creator: 'Guillaume EGU',
   publisher: 'Guillaume EGU',
-  alternates: {
-    canonical: "https://www.eguguillaume.com/",
-    languages: {
-      'fr-FR': '/',
-    },
-  },
+  // « ./ » : chaque page déclare sa propre adresse, et non celle de l'accueil
+  alternates: { canonical: './' },
   openGraph: {
     type: 'website',
-    url: 'https://eguguillaume.com',
+    url: 'https://www.eguguillaume.com',
     title: 'Guillaume EGU',
     siteName: "Guillaume EGU",
-    description: 'Portfolio de Guillaume EGU – Jeune diplomé en recherche d\'emploi dans le monde de la data science',
+    description,
     images: [
       {
-        url: '/og-image.png',
+        url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Guillaume EGU',
+        alt: 'Guillaume EGU, consultant Data & IA',
       },
     ],
     locale: 'fr_FR',
@@ -66,12 +66,15 @@ export const metadata: Metadata = {
   category: 'portfolio',
 }
 
+export const viewport: Viewport = { themeColor: '#ffffff', colorScheme: 'light', viewportFit: 'cover' }
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
-      <body className="bg-white text-black transition-colors duration-300">
-        <HeaderSwitch />
-        <main>{children}</main>
+    <html lang="fr" suppressHydrationWarning>
+      <body className="bg-white text-black">
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <Header />
+        <main className="overflow-x-clip">{children}</main>
         <Footer />
         <BottomNav />
       </body>

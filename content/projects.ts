@@ -10,7 +10,11 @@ export type Project = {
   client?: string
   link?: string
   repo?: string
-  notebookHtml?: string 
+  notebookHtml?: string
+  /** Notebook très lourd : chargé seulement si le visiteur le demande (taille en Mo) */
+  notebookMb?: number
+  /** L'image remplit son cadre. Sinon (logos), elle est affichée en entier. */
+  cover?: boolean
 }
 
 const projects: Project[] = [
@@ -21,7 +25,7 @@ const projects: Project[] = [
     year: 2025,
     tags: ['Python', 'Pandas', 'Plotly', 'Numpy', 'matplotlib','Seaborn','Sklearn'],
     image: '/images/logo_SNCF.png',
-    summary: "Ce projet se concentre sur une analyse exploratoire des données (EDA) et une modélisation prédictive simple à partir des données de fréquentation des passagers du réseau Transilien (SNCF). Le jeu de données contient des enregistrements quotidiens du trafic de passagers à travers différentes gares, lignes et plages horaires.L’objectif est de mettre en évidence des schémas temporels clairs et de comprendre ce jeu de données le plus en profondeur possible.",
+    summary: "Ce projet se concentre sur une analyse exploratoire des données (EDA) et une modélisation prédictive simple à partir des données de fréquentation des passagers du réseau Transilien (SNCF). Le jeu de données contient des enregistrements quotidiens du trafic de passagers à travers différentes gares, lignes et plages horaires. L’objectif est de mettre en évidence des schémas temporels clairs et de comprendre ce jeu de données le plus en profondeur possible.",
     client: 'Projet académique',
     repo:"https://github.com/Guigz2/EDA_SNCF",
     notebookHtml: '/notebooks/EDA_SNCF.html',
@@ -66,9 +70,11 @@ const projects: Project[] = [
     year: 2025,
     tags: ['Python', 'PyTorch', 'YOLOv11', 'Computer Vision', 'Object Detection'],
     image: '/images/logo_detection.png',
+    cover: true,
     summary: "Mise en place d'une chaîne complète de détection d'objets sur scènes urbaines (voitures, piétons, panneaux, feux) avec YOLOv11. Le projet couvre la préparation des données, le fine-tuning via transfert d'apprentissage, l'évaluation (mAP, précision/rappel) et l'inférence temps réel sur images avec NMS et visualisation des bounding boxes.",
     repo:"https://github.com/Guigz2/Computer_vision",
-    notebookHtml:"/notebooks/Computer_Vision.html"
+    notebookHtml:"/notebooks/Computer_Vision.html",
+    notebookMb: 37,
   },
   {
     slug: 'projet-reco',
@@ -77,6 +83,7 @@ const projects: Project[] = [
     year: 2025,
     tags: ['WIP'],
     image: '/images/logo_reco.jpg',
+    cover: true,
     summary: 'Work in Progress',
   },
   {
@@ -86,6 +93,7 @@ const projects: Project[] = [
     year: 2025,
     tags: ['WIP'],
     image: '/images/logo_gen.png',
+    cover: true,
     summary: 'Work in Progress',
   },
 ]
