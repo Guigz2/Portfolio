@@ -2,28 +2,135 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  color-scheme: light;
+  scroll-padding-top: 96px;
+}
+
 body {
-  font-family: system-ui, sans-serif;
-  @apply: bg-white;
+  font-family: var(--font-text), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #12152c;
+  background: #ffffff;
 }
 
-@keyframes marquee {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); } 
+.wrap {
+  max-width: 1296px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 72px);
 }
 
-.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
-.scrollbar-none::-webkit-scrollbar { display: none; }
-
-.edge-fade-left {
-  position: absolute; inset-block: 0; left: 0; width: 48px;
-  -webkit-mask-image: linear-gradient(to right, black, transparent);
-  mask-image: linear-gradient(to right, black, transparent);
-  pointer-events: none;
+/* Fond de section qui déborde du conteneur jusqu'au bord gauche de l'écran. */
+.bleed-left { position: relative; isolation: isolate; }
+.bleed-left::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -50vw;
+  background: inherit;
+  z-index: -1;
 }
-.edge-fade-right {
-  position: absolute; inset-block: 0; right: 0; width: 48px;
-  -webkit-mask-image: linear-gradient(to left, black, transparent);
-  mask-image: linear-gradient(to left, black, transparent);
-  pointer-events: none;
+
+:focus-visible {
+  outline: 3px solid #00d4ff;
+  outline-offset: 3px;
+}
+/* Sur fond cyan, l'anneau de focus passe en marine. */
+.on-cyan :focus-visible,
+.on-cyan:focus-visible {
+  outline-color: #12152c;
+}
+
+/* Soulignement qui avance par crans, comme des pixels. */
+.px-link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat;
+  padding-bottom: 4px;
+  transition: background-size 0.28s steps(7);
+}
+.px-link:hover,
+.px-link[aria-current="page"],
+.card:hover .px-link {
+  background-size: 100% 3px;
+}
+.px-link.is-on {
+  background-size: 100% 2px;
+}
+.px-link.is-on:hover {
+  animation: relink 0.45s steps(9);
+}
+@keyframes relink {
+  from { background-size: 0 2px; }
+  to { background-size: 100% 2px; }
+}
+
+/* Boutons remplis par crans. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 13px 26px;
+  font-weight: 700;
+  line-height: 24px;
+  border: 2px solid transparent;
+  background-repeat: no-repeat;
+  background-size: 0 100%;
+  transition: background-size 0.3s steps(8), color 0.12s 0.1s, border-color 0.2s;
+}
+.btn:hover { background-size: 100% 100%; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-cyan { background-color: #00d4ff; color: #12152c; background-image: linear-gradient(#fff, #fff); }
+.btn-ink { background-color: #12152c; color: #fff; background-image: linear-gradient(#00d4ff, #00d4ff); }
+.btn-ink:hover { color: #12152c; }
+.btn-line { background-color: #12152c; color: #fff; border-color: #fff; background-image: linear-gradient(#fff, #fff); }
+.btn-line:hover { color: #12152c; }
+
+/* Titres en pixels : ils s'écrivent par crans au chargement. */
+.type-in {
+  display: block;
+  animation: type-in 0.75s steps(16) both;
+}
+@keyframes type-in {
+  from { clip-path: inset(-10% 100% -20% 0); }
+  to { clip-path: inset(-10% -5% -20% 0); }
+}
+.rise { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+/* Apparition au défilement (voir components/site/Reveal.tsx). */
+[data-reveal] { transition: opacity 0.55s ease-out, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); }
+[data-reveal="wait"] { opacity: 0; transform: translateY(28px); }
+
+/* Lignes du parcours : le fond se remplit par crans au survol. */
+.row {
+  background: linear-gradient(#e6f9ff, #e6f9ff) no-repeat 0 0 / 0 100%;
+  transition: background-size 0.35s steps(12);
+}
+@media (hover: hover) {
+  .row:hover { background-size: 100% 100%; }
+}
+
+/* Volets « détail » */
+details > summary { cursor: pointer; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before {
+  content: "+";
+  display: inline-block;
+  width: 0.9em;
+  font-size: 1.35em;
+  line-height: 1;
+  font-weight: 700;
+}
+details[open] > summary::before { content: "−"; }
+
+.blink { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

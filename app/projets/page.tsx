@@ -1,32 +1,19 @@
-import Link from 'next/link'
-import Image from 'next/image'
-import projects from '@/content/projects'
+import type { Metadata } from 'next'
+import ProjectGrid from '@/components/projet/ProjectGrid'
 
-export const dynamic = 'force-static'
+export const metadata: Metadata = {
+  title: 'Projets',
+  description: 'Projets data et IA de Guillaume EGU : prévision, détection d’objets, NLP, classification et analyse exploratoire.',
+}
 
 export default function ProjetsPage() {
   return (
-    <section className="bg-white mx-auto max-w-6xl px-4 py-16">
-      <header className="mb-10">
-        <h1 className="text-black text-4xl md:text-6xl font-bold uppercase">Projets</h1>
-        <p className="mt-3 text-neutral-600 dark:text-neutral-400">Sélection de travaux récents.</p>
+    <div className="wrap flex flex-col gap-12 pb-28 pt-32 md:pb-44 md:pt-44">
+      <header className="flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
+        <h1 className="text-[clamp(48px,6.6vw,96px)] font-extrabold leading-[0.96] tracking-[-0.04em]">Projets</h1>
+        <p className="max-w-[27em] text-[19px] text-soft">Cinq projets terminés, avec leurs résultats, leur code et leur notebook complet. Les images sont tracées à partir de leurs données.</p>
       </header>
-      <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p) => (
-          <li key={p.slug} className="group">
-            <Link href={`/projets/${p.slug}`} className="block">
-              <div className="relative aspect-[4/3] overflow-hidden border border-neutral-200 dark:border-neutral-800">
-                <Image src={p.image} alt={p.title} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />
-              </div>
-              <div className="mt-3 flex items-center justify-between">
-                <h2 className="text-black text-xl font-semibold">{p.title}</h2>
-                <span className="text-xs text-neutral-500">{p.year}</span>
-              </div>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400">{p.role}</p>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
+      <ProjectGrid />
+    </div>
   )
 }

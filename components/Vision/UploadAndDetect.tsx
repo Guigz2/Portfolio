@@ -75,17 +75,17 @@ export default function UploadAndDetect() {
       const y = b.y1 * scaleY
       const bw = (b.x2 - b.x1) * scaleX
       const bh = (b.y2 - b.y1) * scaleY
-      ctx.strokeStyle = '#22c55e'
-      ctx.fillStyle = 'rgba(34,197,94,0.15)'
+      ctx.strokeStyle = '#00d4ff'
+      ctx.fillStyle = 'rgba(0,212,255,0.15)'
       ctx.strokeRect(x, y, bw, bh)
       ctx.fillRect(x, y, bw, bh)
       const label = `${b.label ?? 'obj'}${b.score != null ? ` ${(b.score * 100).toFixed(1)}%` : ''}`
       const textW = ctx.measureText(label).width + 8
       const textX = x
       const textY = Math.max(0, y - 16)
-      ctx.fillStyle = '#22c55e'
+      ctx.fillStyle = '#00d4ff'
       ctx.fillRect(textX, textY, textW, 16)
-      ctx.fillStyle = '#0a0a0a'
+      ctx.fillStyle = '#12152c'
       ctx.fillText(label, textX + 4, textY + 12)
     })
   }, [boxes, origSize])
@@ -110,33 +110,33 @@ export default function UploadAndDetect() {
   }, [drawBoxes])
 
   return (
-    <section className="mt-10">
-      <h3 className="text-sm uppercase tracking-wide text-neutral-500 mb-3">Détection d'objets (YOLOv11)</h3>
-      <div className="flex flex-col gap-3">
-        <input
-          type="file"
-          accept="image/*"
-          onChange={(e) => setFile(e.target.files?.[0] || null)}
-          className="block"
-        />
-        <div className="flex gap-3">
-          <button
-            onClick={onSubmit}
-            disabled={!file || loading}
-            className="border px-3 py-1 disabled:opacity-50"
-          >
+    <section className="wrap grid gap-x-16 gap-y-8 pt-20 md:pt-24 lg:grid-cols-[1fr_2fr]">
+      <h2 className="text-[clamp(30px,3vw,40px)] font-extrabold leading-[1.05] tracking-[-0.03em]">Essayez avec votre photo</h2>
+      <div className="flex flex-col gap-5">
+        <div className="flex flex-wrap items-center gap-4">
+          <label className="flex min-h-[54px] cursor-pointer items-center border-2 border-ink px-5 font-semibold focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-[3px] focus-within:outline-cyan">
+            <span className="max-w-[16em] truncate">{file ? file.name : 'Choisir une photo'}</span>
+            <input type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] || null)} className="sr-only" />
+          </label>
+          <button type="button" onClick={onSubmit} disabled={!file || loading} className="btn btn-ink">
             {loading ? 'Analyse…' : 'Analyser la photo'}
           </button>
-          {error && <p className="text-red-500 text-sm">{error}</p>}
         </div>
+        {error && (
+          <p role="alert" className="border-2 border-ink bg-rose px-4 py-3">
+            {error}
+          </p>
+        )}
         {imgUrl && (
-          <div className="relative w-full max-w-2xl border border-neutral-200 dark:border-neutral-800">
-            <img ref={imgRef} src={imgUrl} alt="entrée" className="w-full h-auto block" />
+          <div className="relative w-full max-w-2xl">
+            <img ref={imgRef} src={imgUrl} alt="Votre photo" className="block h-auto w-full" />
             <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" />
           </div>
         )}
         {boxes && boxes.length > 0 && !error && (
-          <p className="text-xs text-neutral-500">{boxes.length} objet(s) détecté(s).</p>
+          <p role="status">
+            {boxes.length} objet{boxes.length > 1 ? 's' : ''} détecté{boxes.length > 1 ? 's' : ''}.
+          </p>
         )}
       </div>
     </section>

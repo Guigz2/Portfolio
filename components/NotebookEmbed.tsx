@@ -2,45 +2,31 @@
 
 import { useState } from 'react'
 
-type Props = {
-  src: string
-  title?: string
-  className?: string
-  initialVh?: number
-}
+type Props = { src: string; title: string; sizeMb?: number }
 
-export default function NotebookEmbed({
-  src,
-  title = 'Notebook',
-  className = '',
-  initialVh = 75,
-}: Props) {
-  const [error, setError] = useState(false)
-
+/** Le notebook ne se charge qu'à la demande : certains pèsent plusieurs dizaines de Mo. */
+export default function NotebookEmbed({ src, title, sizeMb }: Props) {
+  const [open, setOpen] = useState(false)
   return (
-    <div className={`relative w-full border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden shadow-sm ${className}`}>
-      {!error ? (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
+        <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="btn btn-ink">
+          {open ? 'Refermer le notebook' : 'Lire le notebook ici'}
+          {!open && sizeMb ? ` (${sizeMb} Mo)` : ''}
+        </button>
+        <a href={src} target="_blank" rel="noreferrer" className="flex h-11 items-center font-bold">
+          <span className="px-link is-on">L’ouvrir en plein écran</span>
+        </a>
+      </div>
+      {open && (
         <iframe
           src={src}
           title={title}
-          loading="lazy"
           referrerPolicy="no-referrer"
-          // sandbox : permet d'exécuter les scripts du HTML exporté (Plotly, etc.)
-          // tout en limitant les permissions
+          // Exécute les scripts du notebook exporté (Plotly, etc.) en limitant ses permissions
           sandbox="allow-scripts allow-same-origin"
-          className="w-full"
-          style={{ height: `${initialVh}vh` }}
-          onError={() => setError(true)}
+          className="h-[80vh] w-full border border-line"
         />
-      ) : (
-        <div className="p-4 text-sm">
-          <p className="mb-2">
-            Impossible d’afficher le notebook intégré.
-          </p>
-          <a href={src} target="_blank" rel="noreferrer" className="underline">
-            Ouvrir le notebook dans un nouvel onglet
-          </a>
-        </div>
       )}
     </div>
   )
