@@ -7,13 +7,17 @@ export type Formation = {
   description?: string
   details?: string[]   
   link?: string
-  gradient: string
+  /** Titre court et phrase affichés dans Parcours. */
+  short: string
+  summary: string
   tech?: string[]
 }
 
 const formations: Formation[] = [
   {
     slug: 'cpge',
+    short: "Classe préparatoire PSI*",
+    summary: "Lycée Jean-Baptiste Say, Paris. Maths, physique et sciences de l'ingénieur.",
     school: 'Lycée Jean-Baptiste SAY',
     degree: "Classe Préparatoire aux Grandes Ecoles - Physique Science de l'ingénieur (PSI*)",
     period: '2020-2022',
@@ -27,11 +31,11 @@ const formations: Formation[] = [
     tech: [
       'Python', 'Matlab', 'Algorithmique', 'Statistiques'
     ],
-
-    gradient: 'from-pink-200 to-yellow-200',
   },
   {
     slug: 'ecole',
+    short: "Diplôme d'ingénieur généraliste",
+    summary: "IMT Nord Europe, Douai. Spécialisation data, BI et machine learning.",
     school: 'IMT Nord Europe (école issue de la fusion des Mines de Douai et de Télécom Lille)',
     degree: 'Diplôme d’ingénieur généraliste',
     location: 'Douai, FR',
@@ -47,10 +51,11 @@ const formations: Formation[] = [
       'Python', 'Java', 'Git', 'Linux', 'C','MatLab', 'SQL'
     ],
     link: "https://imt-nord-europe.fr/",
-    gradient: "from-yellow-200 to-green-200",
   },
   {
     slug: 'master-ds',
+    short: "Semestre de master Data Science",
+    summary: "University of West Scotland, Glasgow. Deep learning, NLP et IA générative, en anglais.",
     school: 'University of West Scotland',
     degree: 'Master Data Science',
     period: '2024',
@@ -64,11 +69,9 @@ const formations: Formation[] = [
       'Projet de fin d’études en NLP',
     ],
     tech: [                     
-      'PyTorch', 'TensorFlow', 'Scikit-learn',
-      'Tensorflow', 'Pytorch', 'Git'
+      'PyTorch', 'TensorFlow', 'Scikit-learn', 'Git'
     ],
     link: 'https://www.uws.ac.uk/',
-    gradient: "from-green-200 to-blue-200",
   },
 ]
 

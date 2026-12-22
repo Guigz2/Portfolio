@@ -9,16 +9,28 @@ export type Experience = {
   tech?: string[]         
   link?: string           
   logo?: string
+  /** Résumé en une phrase ; le détail des missions reste dans achievements. */
+  summary?: string
+  current?: boolean
 }
 
 const experiences: Experience[] = [
   {
+    slug: 'cgi',
+    role: 'Consultant Data & IA',
+    company: 'CGI Business Consulting',
+    period: 'Depuis 2025',
+    current: true,
+    summary: "Gouvernance des données : je relie les besoins métier, la digitalisation des processus et les solutions techniques, du cadrage à l'industrialisation.",
+  },
+  {
     slug: 'dp-intern-rg',
-    role: '[STAGE] Digital Process Engineer',
-    company: 'Renault Group - Procurement',
+    summary: "Cadrage d'un projet de transformation numérique transversal : entretiens, ateliers, cas d'usage, roadmaps et indicateurs.",
+    role: 'Digital Process Engineer',
+    company: 'Renault Group, Procurement',
     period: '2025',
     location: 'Guyancourt, FR',
-    description: '6 mois',
+    description: 'Stage de 6 mois',
     achievements: [
       "Analyse des processus métiers afin d’identifier les opportunités d’améliorations et de digitalisation.",
       "Cadrage d’un projet de transformation numérique transversal et interconnecté : conduite d’interviews utilisateurs, animation de workshops, formalisation de cas d’usage, coordination vers une vision commune.",
@@ -31,11 +43,12 @@ const experiences: Experience[] = [
   },
   {
     slug: 'do-intern-rg',
-    role: '[STAGE] Ingénieur développement d’outils digitaux',
-    company: 'Renault Group - Industrial Strategy',
+    summary: "Tableaux de bord, pipelines de données en Python, Data Lake multi-sources et interfaces PowerApps.",
+    role: 'Ingénieur développement d’outils digitaux',
+    company: 'Renault Group, Industrial Strategy',
     period: '2024',
     location: 'Guyancourt, FR',
-    description: '4 mois',
+    description: 'Stage de 4 mois',
     achievements: [
       "Conception de tableaux de bord et d’outils de pilotage pour le suivi des indicateurs clés.",
       "Automatisation de tâches récurrentes et développement de pipelines de données en Python pour optimiser les processus internes.",
@@ -47,10 +60,11 @@ const experiences: Experience[] = [
   },
   {
     slug: 'cl-intern-p',
-    role: '[STAGE] Coordinateur déploiement cloud & Support IT',
+    summary: "Conduite du changement au passage au cloud, formation des utilisateurs, administration du réseau et du parc.",
+    role: 'Coordinateur déploiement cloud & Support IT',
     company: 'Groupe Pomona',
     period: '2023',
-    description: '3 mois',
+    description: 'Stage de 3 mois',
     location: 'Chanteloup-les-Vignes, FR',
     achievements: [
       "Pilotage du management du changement lors de l’introduction du cloud au sein des équipes métiers.",

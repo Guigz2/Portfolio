@@ -1,22 +1,28 @@
 import './globals.css'
 import type { Metadata } from 'next'
-import { Footer } from '@/components/HBF/Footer'
-import BottomNav from '@/components/HBF/BottomNav'
-import HeaderSwitch from '@/components/HBF/HeaderSwitch'
+import { pixel, text } from './fonts'
+import Footer from '@/components/site/Footer'
+import BottomNav from '@/components/site/BottomNav'
+import Header from '@/components/site/Header'
+
+const description =
+  'Guillaume EGU, consultant Data & IA chez CGI Business Consulting : gouvernance des données, projets de machine learning et parcours.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://eguguillaume.com'),
   title: {
-    default : 'Guillaume EGU',
+    default : 'Guillaume EGU, consultant Data & IA',
     template : '%s | Guillaume EGU',
   },
-  description: 'Portfolio de Guillaume EGU – Jeune diplomé en recherche d\'emploi dans le monde de la data science',
+  description,
   applicationName: 'Guillaume EGU',
   authors: [{ name: 'Guillaume EGU', url: 'https://eguguillaume.com' }],
   generator: 'Next.js',
   keywords: [
     'Guillaume EGU', 
     'Portfolio', 
+    'Consultant Data', 
+    'Gouvernance des données', 
     'Data Scientist', 
     'Machine Learning', 
     'Python', 
@@ -35,19 +41,20 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: 'https://eguguillaume.com',
-    title: 'Guillaume EGU',
+    title: 'Guillaume EGU, consultant Data & IA',
     siteName: "Guillaume EGU",
-    description: 'Portfolio de Guillaume EGU – Jeune diplomé en recherche d\'emploi dans le monde de la data science',
+    description,
     images: [
       {
-        url: '/og-image.png',
+        url: '/og-portfolio.jpg',
         width: 1200,
         height: 630,
-        alt: 'Guillaume EGU',
+        alt: 'Portrait de Guillaume EGU qui se forme à partir de pixels, avec le titre Consultant Data & IA',
       },
     ],
     locale: 'fr_FR',
   },
+  twitter: { card: 'summary_large_image', images: ['/og-portfolio.jpg'] },
   robots: {
     index: true,
     follow: true,
@@ -68,10 +75,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
-      <body className="bg-white text-black transition-colors duration-300">
-        <HeaderSwitch />
-        <main>{children}</main>
+    <html lang="fr" className={`${text.variable} ${pixel.variable}`}>
+      <body className="font-sans">
+        <Header />
+        <main id="contenu">{children}</main>
         <Footer />
         <BottomNav />
       </body>
