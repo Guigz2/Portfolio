@@ -6,12 +6,12 @@ export function Footer() {
       <div className="mx-auto max-w-screen-xl px-6 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 items-start text-center md:text-left">
         {/* Bloc 1 */}
         <div>
-          <h3 className="text-lg font-semibold">Disponible pour collaboration</h3>
+          <p className="text-lg font-semibold">Disponible pour collaboration</p>
         </div>
 
         {/* Bloc 2 */}
         <div>
-          <p className="text-sm text-neutral-300">Écris-moi :</p>
+          <p className="text-sm text-neutral-300">Écrivez-moi :</p>
           <Link
             href="mailto:guillaume.egu@gmail.com"
             className="mt-2 inline-flex items-center justify-center md:justify-start rounded-md px-3 py-2 text-sm ring-1 ring-white/20 hover:ring-white/40 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
@@ -46,7 +46,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-screen-xl px-6 pb-8 text-center md:text-left text-xs text-neutral-400">
+      <div className="mx-auto max-w-screen-xl px-6 pb-28 text-center md:text-left text-xs text-neutral-400">
         © {new Date().getFullYear()} — Tous droits réservés.
       </div>
     </footer>

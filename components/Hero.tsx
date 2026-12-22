@@ -1,106 +1,85 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import { gsap } from '@/lib/gsapClient'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { useEffect, useRef, useState } from 'react'
+import { onScrollFrame, onVisibility, prefersReducedMotion } from '@/lib/motion'
+import { whenIntroOpens } from '@/lib/intro'
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
-  const titleRef = useRef<HTMLHeadingElement>(null)
-  const descRef = useRef<HTMLParagraphElement>(null)
-  const bgRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const textRef = useRef<HTMLDivElement>(null)
+  const [shown, setShown] = useState(false)
+
+  // Le titre part quand le rideau s'ouvre, plus après un délai fixe.
+  useEffect(() => whenIntroOpens(() => setShown(true)), [])
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const section = sectionRef.current
+    const video = videoRef.current
+    const text = textRef.current
+    if (!section || !video || !text) return
 
-    const ctx = gsap.context(() => {
-      // Délai global (équivalent de minDuration={900} -> 900ms)
-      const delaySeconds = 2.5
+    if (prefersReducedMotion()) { video.pause(); return }
 
-      if (prefersReduced) {
-        if (titleRef.current) gsap.set(titleRef.current, { opacity: 1, x: 0 })
-        if (descRef.current) gsap.set(descRef.current, { opacity: 1, x: 0 })
-      } else {
-        // Timeline avec délai initial
-        const tl = gsap.timeline({
-          delay: delaySeconds,
-          defaults: { ease: 'power3.out', duration: 1 }
-        })
+    // La vidéo se met en pause quand elle n'est plus à l'écran.
+    const stopWatching = onVisibility(section, (visible) => {
+      if (visible) video.play().catch(() => {})
+      else video.pause()
+    })
 
-        if (titleRef.current) {
-          tl.fromTo(
-            titleRef.current,
-            { x: -80, opacity: 0 },
-            { x: 0, opacity: 1 }
-          )
-        }
-
-        if (descRef.current) {
-          // Démarre 0.5s après le titre comme avant
-          tl.fromTo(
-            descRef.current,
-            { x: 80, opacity: 0 },
-            { x: 0, opacity: 1 },
-            '+=0.5'
-          )
-        }
-      }
-
-      if (bgRef.current) {
-        gsap.to(bgRef.current, {
-          y: 300,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current || bgRef.current,
-            start: 'top bottom',
-            scrub: true,
-          },
-        })
-      }
-    }, sectionRef)
-
-    return () => ctx.revert()
+    // Parallaxe : le fond défile moins vite que la page, le texte s'efface en partant.
+    const stopScroll = onScrollFrame(() => {
+      const { top, height } = section.getBoundingClientRect()
+      const gone = Math.max(0, -top)
+      if (gone > height) return
+      video.style.transform = `translate3d(0,${gone * 0.3}px,0)`
+      text.style.transform = `translate3d(0,${gone * 0.15}px,0)`
+      text.style.opacity = String(Math.max(0, 1 - Math.max(0, gone / height - 0.25) * 2.2))
+    })
+    return () => { stopWatching(); stopScroll() }
   }, [])
+
+  const enter = 'transition-[opacity,transform] duration-1000 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none'
 
   return (
     <section
       ref={sectionRef}
-      className="relative h-[70vh] md:h-screen flex flex-col justify-center items-center text-center overflow-hidden"
+      className="relative isolate flex min-h-[70svh] flex-col items-center justify-center overflow-hidden bg-black py-10 text-center md:min-h-[max(34rem,calc(100svh-var(--header-home)))] md:pb-28"
     >
       <video
         ref={videoRef}
-        className="absolute inset-0 -z-10 w-full h-full object-cover"
+        className="absolute inset-0 -z-10 h-full w-full object-cover will-change-transform"
+        poster="/videos/accueil.jpg"
         autoPlay
         loop
         muted
         playsInline
+        aria-hidden="true"
       >
-        <source src="/videos/Illu_V_HomePage_1.mp4" type="video/mp4" />
+        <source src="/videos/accueil-540.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/videos/accueil-1080.mp4" type="video/mp4" />
       </video>
 
-      <h1
-        ref={titleRef}
-        className="text-3xl sm:text-5xl md:text-8xl font-bold uppercase text-white drop-shadow-lg will-change-transform px-6 leading-tight"
-      >
-        Consultant
-        Data & IA
-      </h1>
+      <div ref={textRef} className="flex flex-col items-center">
+        <h1
+          className={`px-6 text-3xl font-bold uppercase leading-tight text-white drop-shadow-lg sm:text-5xl md:text-[clamp(3.5rem,6.7vw,6rem)] ${enter} ${
+            shown ? '' : 'intro-hidden -translate-x-20 opacity-0'
+          }`}
+        >
+          Consultant Data&nbsp;&amp;&nbsp;IA
+        </h1>
 
-      <p
-        ref={descRef}
-        className=" p-4 mt-4 text-lg max-w-lg text-white drop-shadow will-change-transform" 
-      >
-        Au sein de la practice Data & IA de CGI Business Consulting, j'accompagne les clients sur l'offre Data Gouvernance. 
-        Je combine une expertise fonctionnelle et stratégique en digitalisation des processus avec des compétences techniques 
-        pour concevoir et déployer des solutions data-driven. 
-        Du cadrage à l'industrialisation, j'interviens sur l'ensemble de la chaîne de valeur des projets de transformation.
-      </p>
+        <p
+          className={`mt-4 max-w-lg p-4 text-base text-white drop-shadow sm:text-lg ${enter} delay-200 ${
+            shown ? '' : 'intro-hidden translate-x-20 opacity-0'
+          }`}
+        >
+          Au sein de la practice Data & IA de CGI Business Consulting, j'accompagne les clients sur l'offre Data Gouvernance.
+          Je combine une expertise fonctionnelle et stratégique en digitalisation des processus avec des compétences techniques
+          pour concevoir et déployer des solutions data-driven.
+          Du cadrage à l'industrialisation, j'interviens sur l'ensemble de la chaîne de valeur des projets de transformation.
+        </p>
+      </div>
     </section>
   )
 }

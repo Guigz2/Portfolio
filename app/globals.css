@@ -2,28 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Taille du nom en haut de l'accueil, et hauteur de la bande qui le porte */
+  --title-home: clamp(36px, 5.2vw, 75px);
+  --header-home: calc(var(--title-home) + 56px);
+}
+
 body {
   font-family: system-ui, sans-serif;
-  @apply: bg-white;
 }
 
-@keyframes marquee {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); } 
+/* Fond de l'accueil. Un dégradé Tailwind n'accepte qu'une couleur du milieu : les trois sont écrites ici. */
+.bg-pastel {
+  background-image: linear-gradient(to bottom, #fff 0%, #fecdd3 25%, #bae6fd 52%, #a7f3d0 76%, #fff 100%);
 }
 
-.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
-.scrollbar-none::-webkit-scrollbar { display: none; }
-
-.edge-fade-left {
-  position: absolute; inset-block: 0; left: 0; width: 48px;
-  -webkit-mask-image: linear-gradient(to right, black, transparent);
-  mask-image: linear-gradient(to right, black, transparent);
-  pointer-events: none;
+/* Bords du défilé de projets qui s'estompent */
+.edge-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
 }
-.edge-fade-right {
-  position: absolute; inset-block: 0; right: 0; width: 48px;
-  -webkit-mask-image: linear-gradient(to left, black, transparent);
-  mask-image: linear-gradient(to left, black, transparent);
-  pointer-events: none;
+
+/* Intro déjà vue dans cet onglet, ou animations réduites : pas d'écran noir */
+.intro-vue .splash { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .splash { display: none; }
+  .intro-hidden { opacity: 1; transform: none; }
 }
